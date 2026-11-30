@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>支持我們｜17.5 吋望遠鏡計畫</title>
+  <meta name="description" content="透過清華大學捐款支持 17.5 吋望遠鏡計畫：捐款方式、常見問題與感謝名單。">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="support.css">
+</head>
+<body class="support-page">
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <header class="nav scrolled" id="nav">
+    <a class="brand" href="index.html"><img src="img/logo.png" alt="">清大天文 · 17.5″</a>
+    <button class="nav-toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html#story">鏡片的故事</a>
+      <a href="index.html#design">望遠鏡設計</a>
+      <a href="index.html#science">科學觀測</a>
+      <a href="log.html">製作日誌</a>
+      <a href="index.html#team">團隊</a>
+      <a href="support.html" class="nav-cta" aria-current="page">支持我們</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 開頭 -->
+    <section class="section sp-head">
+      <p class="eyebrow">支持我們</p>
+      <h1>一起把四十年前的夢想做完</h1>
+      <p class="lede">1986 年，學長姊集資買下這面鏡子。這一次，我們希望由更多人一起，把它變成一支真正能看星星、做研究、帶更多人認識天文的望遠鏡。</p>
+      <nav class="sp-jump" aria-label="本頁目錄">
+        <a href="#how">怎麼捐款</a><a href="#faq">常見問題</a><a href="#thanks">感謝名單</a>
+      </nav>
+    </section>
+
+    <!-- 捐款方式 -->
+    <section class="section" id="how">
+      <div class="section-head">
+        <h2>怎麼捐款</h2>
+        <p>所有捐款都透過清華大學的正式捐款管道，由學校開立收據，專款專用。</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-n">1</span>
+          <h3>進入清華大學捐款系統</h3>
+          <p>點下方按鈕前往清大官方捐款頁面。</p>
+        </li>
+        <li>
+          <span class="step-n">2</span>
+          <h3>指定用途：清大天文台</h3>
+          <p>在捐款用途選擇或填寫<strong>「清大天文台」</strong>，並可備註「17.5 吋望遠鏡計畫」。</p>
+        </li>
+        <li>
+          <span class="step-n">3</span>
+          <h3>收到收據</h3>
+          <p>學校會開立正式捐款收據，可依規定申報所得稅扣除額。</p>
+        </li>
+      </ol>
+      <div class="how-cta">
+        <!-- ★ 請把 href 換成清大捐款系統的網址 -->
+        <a class="btn" href="#" id="donateLink" target="_blank" rel="noopener">前往清大捐款系統</a>
+        <a class="btn ghost" href="index.html#plan">看經費怎麼用</a>
+      </div>
+    </section>
+
+    <!-- 常見問題 -->
+    <section class="section" id="faq">
+      <div class="section-head">
+        <h2>常見問題</h2>
+      </div>
+
+      <div class="faq-group">
+        <h3>關於計畫</h3>
+        <details>
+          <summary>這面鏡子是從哪裡來的？</summary>
+          <p>1986 年，天文社第十至十二屆的學長姊集資，向美國 Coulter 公司購入這面 17.5 吋（44.5 公分）主鏡，打算自製大型望遠鏡。計畫最後沒能完成，鏡片被保存在物理系光學實驗室將近四十年，直到 2022 年由施宙聰教授交還天文社。</p>
+        </details>
+        <details>
+          <summary>放了將近四十年，鏡片狀況還好嗎？</summary>
+          <p>鏡片這些年一直保存在防潮箱裡，狀況非常好。組裝前我們會再做一次完整的檢查與清潔。</p>
+        </details>
+        <details>
+          <summary>為什麼不直接買一支現成的望遠鏡？</summary>
+          <p>鏡片我們已經有了，而且它本身就是這個故事的核心。更重要的是，這個計畫的目的不只是擁有一支望遠鏡：從結構設計、受力分析、加工到光軸校正，都由學生親手完成，留下的設計圖與經驗會成為社團一屆一屆傳下去的技術資產。</p>
+        </details>
+        <details>
+          <summary>當年失敗了，這次憑什麼做得成？</summary>
+          <p>當年的困難是資金、技術、場地與人力。這一次，我們有天文所張祥光教授、賴詩萍教授的指導，清大天文台的觀測資源，完整的 3D 結構設計，以及公開的<a href="log.html">製作日誌</a>，每一步進度都讓大家看得到。</p>
+        </details>
+        <details>
+          <summary>做好之後要用來做什麼？</summary>
+          <p>三件事：一是科學觀測，延續清大天文台參與 ExoClock 計畫的系外行星凌星觀測，並拍攝深空天體；二是教學，作為學生專題與研究的觀測工具；三是科普推廣，在中秋、冬至觀星活動與星空之子天文營中，讓更多人透過大口徑望遠鏡看見星空。</p>
+        </details>
+        <details>
+          <summary>完成之後由誰負責維護？</summary>
+          <p>天文社將設立專責幹部與觀測登記制度，記錄每次的觀測目標、設定與資料，並由清大天文台共同管理。</p>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h3>關於捐款</h3>
+        <details>
+          <summary>要怎麼捐款？</summary>
+          <p>請透過清華大學捐款系統捐款，並指定用途為「清大天文台」。詳細步驟請看本頁上方的<a href="#how">捐款方式</a>。</p>
+        </details>
+        <details>
+          <summary>可以開收據嗎？能抵稅嗎？</summary>
+          <p>可以。透過清華大學捐款，學校會開立正式收據，可依規定申報所得稅扣除額。</p>
+        </details>
+        <details>
+          <summary>捐款會用在哪裡？</summary>
+          <p>計畫總預算約新台幣 73.7 萬元，主要用於赤道儀、冷卻相機、像差修正鏡、濾鏡、導星系統，以及鏡筒的鋁合金與碳纖維材料與加工。各項目的金額可以在<a href="index.html#plan">經費規劃</a>查看。</p>
+        </details>
+        <details>
+          <summary>如果募到的錢不夠，或是超過目標，怎麼辦？</summary>
+          <p>如果不夠，我們會排出優先順序，先完成讓望遠鏡能開始觀測的核心部分，盡快產生成果。如果超過目標，多的經費會用在後續擴充，例如遠端觀測站、更多科學配件與推廣活動。</p>
+        </details>
+        <details>
+          <summary>預計什麼時候完成？</summary>
+          <p>進度主要取決於經費到位的速度。我們的團隊隨時可以動工，經費到位一部分，就推進一部分。最新進度請看<a href="log.html">製作日誌</a>。</p>
+        </details>
+      </div>
+
+      <div class="faq-group">
+        <h3>關於活動</h3>
+        <details>
+          <summary>怎麼知道之後的觀星活動？</summary>
+          <p>活動消息會發布在天文社 <a href="https://www.instagram.com/nthuastroclub/" target="_blank" rel="noopener">Instagram</a> 與<a href="https://www.facebook.com/nthuobs/" target="_blank" rel="noopener">清大天文台 Facebook</a>。望遠鏡的製作進度則記錄在<a href="log.html">製作日誌</a>，也可以在那裡訂閱更新。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 感謝名單 -->
+    <section class="section" id="thanks">
+      <div class="section-head">
+        <h2>感謝名單</h2>
+        <p>這支望遠鏡屬於每一位讓它成真的人。</p>
+      </div>
+      <div id="thanksList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <img src="img/logo.png" alt="清華天文 NTHU Astronomy since 1971">
+    <p>清華大學天文社 × 清華大學天文台 · 17.5 吋牛頓反射式望遠鏡建置計畫</p>
+    <p class="small">© <span id="year"></span> NTHU Astronomy Club</p>
+  </footer>
+
+  <script src="data/supporters.js"></script>
+  <script src="script.js"></script>
+  <script src="support.js"></script>
+</body>
+</html>
