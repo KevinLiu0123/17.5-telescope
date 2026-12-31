@@ -36,6 +36,17 @@ function start() {
   controls.enablePan = false;
   controls.addEventListener('start', () => (controls.autoRotate = false));
 
+  // 手機：上下滑動交給頁面捲動，左右滑動才旋轉模型
+  // （OrbitControls 預設把 touch-action 設成 none，會讓手指放在模型上時整頁滑不動）
+  const touchDevice = matchMedia('(pointer: coarse)').matches;
+  if (touchDevice) {
+    renderer.domElement.style.touchAction = 'pan-y';
+    box.style.touchAction = 'pan-y';
+    controls.minPolarAngle = controls.maxPolarAngle = Math.acos(0.18); // 鎖住俯仰角、只左右轉，避免和上下捲動搶手勢
+    const hint = box.querySelector('.viewer-hint');
+    if (hint) hint.textContent = '左右滑動旋轉 · 雙指縮放';
+  }
+
   let home = null;
   function onModel(gltf) {
     const model = gltf.scene;
