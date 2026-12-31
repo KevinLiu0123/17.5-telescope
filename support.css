@@ -3,7 +3,7 @@
    ========================================================= */
 .support-page main { padding-top: 40px; }
 .support-page .section { padding-top: 60px; padding-bottom: 60px; }
-.sp-head h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; text-wrap: balance; }
+.sp-head h1 { font-size: clamp(2.8rem, 8vw, 7rem); line-height: 1.04; }
 .sp-head .lede { margin-bottom: 28px; }
 .sp-jump { display: flex; gap: 10px; flex-wrap: wrap; }
 .sp-jump a { text-decoration: none; border: 1px solid var(--line); border-radius: 99px; padding: 8px 18px; color: var(--muted); font-size: .92rem; }
@@ -14,7 +14,7 @@
 .steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .steps li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 24px; }
 .step-n { font-family: var(--serif); font-size: 2.2rem; color: var(--accent); opacity: .6; line-height: 1; }
-.steps h3 { font-size: 1.1rem; margin: 10px 0 6px; }
+.steps h3 { font: 700 1.15rem/1.5 var(--sans); margin: 10px 0 6px; }
 .steps p { color: var(--muted); font-size: .94rem; }
 .steps strong { color: var(--accent-2); font-weight: 500; }
 .how-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
@@ -25,7 +25,7 @@
 .faq-group details { border-bottom: 1px solid var(--line); }
 .faq-group summary {
   list-style: none; cursor: pointer; padding: 16px 40px 16px 0; position: relative;
-  font-family: var(--serif); font-size: 1.12rem; line-height: 1.5;
+  font-weight: 700; font-size: 1.12rem; line-height: 1.5;
 }
 .faq-group summary::-webkit-details-marker { display: none; }
 .faq-group summary::after {
@@ -41,18 +41,18 @@
 /* 感謝名單 */
 .t-honor { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 40px; }
 .t-block { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-.t-block.gold { border-color: rgba(255, 210, 122, .35); background: linear-gradient(160deg, rgba(255, 210, 122, .08), var(--card) 60%); }
-.t-block h3 { font-size: 1.15rem; }
-.t-sub { font-family: var(--serif); color: var(--accent-2); font-size: .9rem; margin-top: 2px; }
+.t-block.gold { border-color: var(--accent); }
+.t-block h3 { font: 700 1.15rem/1.5 var(--sans); }
+.t-sub { font-weight: 700; color: var(--accent); font-size: .9rem; margin-top: 2px; }
 .t-block ul { list-style: none; margin-top: 14px; display: grid; gap: 12px; }
 .t-name { display: block; font-weight: 500; }
 .t-note { display: block; font-size: .84rem; color: var(--muted); line-height: 1.6; }
 
-.t-supporters > h3 { font-size: 1.3rem; margin-bottom: 16px; }
+.t-supporters > h3 { font: 700 1.3rem/1.5 var(--sans); margin-bottom: 16px; }
 .t-group { margin-bottom: 22px; }
 .t-group h4 { font-size: .85rem; color: var(--accent); letter-spacing: .08em; margin-bottom: 8px; font-weight: 500; }
 .t-names { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; }
-.t-names li { font-family: var(--serif); font-size: 1.1rem; }
+.t-names li { font-weight: 700; font-size: 1.1rem; }
 .t-names small { font-family: var(--sans); font-size: .78rem; color: var(--muted); margin-left: 6px; }
 .t-empty { border: 1px dashed var(--line); border-radius: var(--radius); padding: 32px; text-align: center; }
 .t-empty p { color: var(--muted); margin-bottom: 16px; }

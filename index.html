@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>17.5 吋望遠鏡計畫｜清華大學天文社 × 清華大學天文台</title>
   <meta name="description" content="一面沉睡近四十年的 17.5 吋主鏡，由清大天文社與天文台的學生親手打造成一支可移動的科學望遠鏡。">
+  <meta name="theme-color" content="#07060a">
   <link rel="icon" href="img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=WDXL+Lubrifont+TC&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="log.css">
-  <link rel="alternate" type="application/rss+xml" title="17.5 吋望遠鏡製作日誌" href="feed.xml">    
+  <link rel="stylesheet" href="home.css">
+  <link rel="alternate" type="application/rss+xml" title="17.5 吋望遠鏡製作日誌" href="feed.xml">
 </head>
-<body>
-  <canvas id="sky" aria-hidden="true"></canvas>
-
+<body class="home">
   <header class="nav" id="nav">
     <a class="brand" href="#top"><img src="img/logo.png" alt="">清大天文 · 17.5″</a>
     <button class="nav-toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false"><span></span><span></span></button>
@@ -25,248 +25,245 @@
       <a href="#science">科學觀測</a>
       <a href="#outreach">科普推廣</a>
       <a href="#plan">計畫時程</a>
-      <a href="log.html">製作日誌</a> 
+      <a href="log.html">製作日誌</a>
       <a href="#team">團隊</a>
       <a href="support.html" class="nav-cta">支持我們</a>
     </nav>
   </header>
 
   <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <p class="eyebrow">清華大學天文社 × 清華大學天文台</p>
-      <h1>一面沉睡四十年的鏡子，<br>正在重新看向星空。</h1>
-      <p class="lede">1986 年，學長姊集資從美國買回一片 17.5 吋主鏡，夢想卻停在了半路。2022 年它重見天日——這一次，我們要親手把它做成望遠鏡。</p>
-      <div class="hero-stats">
-        <div><strong data-count="44.5" data-decimals="1">0</strong><span>公分口徑</span></div>
-        <div><strong>F/4.5</strong><span>主鏡焦比</span></div>
-        <div><strong data-count="2000">0</strong><span>mm 焦長（約）</span></div>
-        <div><strong data-count="40">0</strong><span>年的等待</span></div>
-      </div>
-      <a class="scroll-hint" href="#story" aria-label="往下閱讀">↓</a>
-    </section>
-
-    <!-- STORY -->
-    <section id="story" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">01 · 鏡片的故事</p>
-        <h2>未竟的夢想，交到我們手上</h2>
+    <!-- 舞台：望遠鏡固定在畫面上，下面每一段 data-scene 捲過時換鏡頭（設定在 stage.js 的 SCENES） -->
+    <div class="stage-wrap">
+      <div class="stage" id="stage" data-tone="dark" aria-hidden="true">
+        <canvas id="sky"></canvas>
+        <div class="flood" id="flood"></div>
+        <div class="big" id="big"><span></span></div>
+        <canvas id="scope"></canvas>
       </div>
 
-      <ol class="timeline">
-        <li class="reveal">
-          <time>1985 · 民國 74 年</time>
-          <h3>一個大膽的決定</h3>
-          <p>第十至十二屆社員決議，要親手打造一支屬於清大天文社的大型望遠鏡。</p>
-        </li>
-        <li class="reveal">
-          <time>1986 · 民國 75 年</time>
-          <h3>鏡片漂洋過海</h3>
-          <p>社員集資向美國 Coulter 公司購得 17.5 吋主鏡。國際運送與海關延宕，前後至少四個月才抵達清華。</p>
-        </li>
-        <li class="reveal">
-          <time>1987.09.23 · 民國 76 年</time>
-          <h3>十三人的公開會議</h3>
-          <p>沈君山前校長主持，邀集多位教授討論場地、經費與教育意義。沈校長說：「在自製過程中可以學習、訓練技巧。」</p>
-        </li>
-        <li class="reveal dim">
-          <time>此後近四十年</time>
-          <h3>塵封</h3>
-          <p>資金、技術、人事更迭……計畫終究沒能完成，鏡片靜靜躺在物理系光學實驗室的角落。</p>
-        </li>
-        <li class="reveal highlight">
-          <time>2022.11.12</time>
-          <h3>重見天日</h3>
-          <p>實驗室搬遷時，兩位副社長巧遇物理系退休教授施宙聰。施教授想起這面閒置的大鏡片，將它交給天文社。原以為是遺失的 16 吋鏡，量了才知道：17.5 吋。</p>
-        </li>
-        <li class="reveal highlight">
-          <time>2024 – 今</time>
-          <h3>重新啟動</h3>
-          <p>52 屆社員提出構想，54 屆幹部與天文台推動，邀請天文所張祥光教授、賴詩萍教授指導，正式啟動製作計畫。</p>
-        </li>
-      </ol>
-
-      <blockquote class="pull reveal">
-        「人們並不是不喜歡天文，而是缺乏接觸的渠道。」
-        <cite>— 2024 中秋路邊天文之後，我們寫下的一句話</cite>
-      </blockquote>
-    </section>
-
-    <!-- DESIGN -->
-    <section id="design" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">02 · 望遠鏡設計</p>
-        <h2>學生自己畫、自己算的牛頓反射鏡</h2>
-        <p>由成員鄭亦家以 Fusion 360 建模並做結構分析。三段式 6061 鋁合金鏡筒、碳纖維管連接，可拆解裝車，載到梅峰或暗空公園觀測。</p>
-      </div>
-
-      <div class="design-grid">
-        <figure class="design-hero reveal">
-          <div class="viewer" id="viewer3d">
-            <img class="viewer-poster" src="img/telescope-full.jpg" alt="望遠鏡整體 3D 結構圖：上下環狀結構以碳纖維管連接">
-            <span class="viewer-status">3D 模型</span>
-            <span class="viewer-hint">拖曳旋轉 · 滾輪／雙指縮放</span>
-            <button class="viewer-reset" type="button">重設視角</button>
+      <!-- HERO -->
+      <section class="scene hero" data-scene="hero">
+        <div class="copy">
+          <div class="hero-main">
+            <h1><span>一面沉睡</span><span>四十年的鏡子，</span><br><span>正在重新</span><span>看向星空。</span></h1>
+            <p class="lede">1986 年，學長姊集資從美國買回一片 17.5 吋主鏡，夢想卻停在了半路。2022 年它重見天日——這一次，我們要親手把它做成望遠鏡。</p>
           </div>
-          <figcaption>互動 3D 模型：前段、中段、後段以碳纖維管連接，外覆遮光布</figcaption>
-        </figure>
-
-        <div class="tabs reveal" role="tablist" aria-label="鏡筒分段">
-          <button role="tab" aria-selected="true" data-tab="front">前段</button>
-          <button role="tab" aria-selected="false" data-tab="middle">中段</button>
-          <button role="tab" aria-selected="false" data-tab="rear">後段</button>
+          <dl class="hero-stats">
+            <div><dt>口徑</dt><dd>44.5 公分</dd></div>
+            <div><dt>主鏡焦比</dt><dd>F/4.5</dd></div>
+            <div><dt>焦長（約）</dt><dd>2,000 mm</dd></div>
+            <div><dt>等待</dt><dd>40 年</dd></div>
+          </dl>
         </div>
+      </section>
 
-        <div class="tab-panels reveal">
-          <article class="panel active" data-panel="front">
-            <img src="img/front-section.jpg" alt="前段結構：次鏡座與八條十字支架" loading="lazy">
-            <div>
-              <h3>前段 · 次鏡與相機</h3>
-              <p>次鏡座以一根中心螺絲固定、三根螺絲調整傾角。採用<strong>八條、四組</strong>的十字支架（一般小型牛反只有四條），減少不同姿態下的扭轉，讓星點不變形、星芒不分岔。</p>
+      <!-- 鏡片的故事 -->
+      <section id="story" aria-labelledby="storyTitle">
+        <ol class="story">
+          <li class="scene" data-scene="y1985">
+            <div class="copy">
+              <h2 id="storyTitle"><span>未竟的夢想，</span><span>交到我們手上</span></h2>
+              <time>1985 · 民國 74 年</time>
+              <h3>一個大膽的決定</h3>
+              <p>第十至十二屆社員決議，要親手打造一支屬於清大天文社的大型望遠鏡。</p>
             </div>
-          </article>
-          <article class="panel" data-panel="middle">
-            <img src="img/middle-section.jpg" alt="中段結構：較厚鋁板、四角連接柱與碳纖維側板" loading="lazy">
-            <div>
-              <h3>中段 · 承重與赤道儀介面</h3>
-              <p>較厚的鋁板、四角鋁柱加上八片碳纖維側板，負責承受整支望遠鏡的重量，並預留鳩尾板鎖點。靠主鏡側設有四個 6 公分風扇孔，吹散鏡面上的空氣邊界層。</p>
+          </li>
+          <li class="scene" data-scene="y1986">
+            <div class="copy">
+              <time>1986 · 民國 75 年</time>
+              <h3>鏡片漂洋過海</h3>
+              <p>社員集資向美國 Coulter 公司購得 17.5 吋主鏡。國際運送與海關延宕，前後至少四個月才抵達清華。</p>
             </div>
-          </article>
-          <article class="panel" data-panel="rear">
-            <img src="img/rear-section.jpg" alt="後段結構：主鏡座與翹翹板式浮動支撐" loading="lazy">
-            <div>
-              <h3>後段 · 主鏡座（最關鍵的一段）</h3>
-              <p>主鏡底部由三組「翹翹板」構成的 <strong>18 點浮動支撐</strong>承托，每組附配重塊平衡力矩；周圍 6 組 12 點軸承做徑向支撐，讓鏡片熱脹冷縮時能自由滑動。三組彈簧螺絲調光軸、六根粗螺絲鎖定。</p>
+          </li>
+          <li class="scene" data-scene="y1987">
+            <div class="copy">
+              <time>1987.09.23 · 民國 76 年</time>
+              <h3><span>十三人的</span><span>公開會議</span></h3>
+              <p>沈君山前校長主持，邀集多位教授討論場地、經費與教育意義。沈校長說：「在自製過程中可以學習、訓練技巧。」</p>
             </div>
-          </article>
+          </li>
+          <li class="scene long" data-scene="sleep">
+            <div class="copy">
+              <time>此後近四十年</time>
+              <h3>塵封</h3>
+              <p>資金、技術、人事更迭……計畫終究沒能完成，鏡片靜靜躺在物理系光學實驗室的角落。</p>
+            </div>
+          </li>
+          <li class="scene" data-scene="y2022">
+            <div class="copy">
+              <time>2022.11.12</time>
+              <h3>重見天日</h3>
+              <p>實驗室搬遷時，兩位副社長巧遇物理系退休教授施宙聰。施教授想起這面閒置的大鏡片，將它交給天文社。原以為是遺失的 16 吋鏡，量了才知道：17.5 吋。</p>
+            </div>
+          </li>
+          <li class="scene" data-scene="y2024">
+            <div class="copy">
+              <time>2024 – 今</time>
+              <h3>重新啟動</h3>
+              <p>52 屆社員提出構想，54 屆幹部與天文台推動，邀請天文所張祥光教授、賴詩萍教授指導，正式啟動製作計畫。</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <div class="scene spacer" data-scene="flood" aria-hidden="true"></div>
+
+      <!-- 望遠鏡設計 -->
+      <section id="design" class="on-light" aria-labelledby="designTitle">
+        <div class="scene" data-scene="design">
+          <div class="copy">
+            <h2 id="designTitle"><span>學生自己畫、</span><span>自己算的</span><span>牛頓反射鏡</span></h2>
+            <p>由成員鄭亦家以 Fusion 360 建模並做結構分析。三段式 6061 鋁合金鏡筒、碳纖維管連接，可拆解裝車，載到梅峰或暗空公園觀測。</p>
+            <p class="hint">左右拖曳，轉動望遠鏡</p>
+            <img class="no3d-img" src="img/telescope-full.jpg" alt="望遠鏡整體 3D 結構圖：上下環狀結構以碳纖維管連接" loading="lazy">
+          </div>
+        </div>
+        <article class="scene" data-scene="front">
+          <div class="copy">
+            <h3><span>前段：</span><span>次鏡與相機</span></h3>
+            <p>次鏡座以一根中心螺絲固定、三根螺絲調整傾角。採用<strong>八條、四組</strong>的十字支架（一般小型牛反只有四條），減少不同姿態下的扭轉，讓星點不變形、星芒不分岔。</p>
+          </div>
+        </article>
+        <article class="scene" data-scene="middle">
+          <div class="copy">
+            <h3><span>中段：承重與</span><span>赤道儀介面</span></h3>
+            <p>較厚的鋁板、四角鋁柱加上八片碳纖維側板，負責承受整支望遠鏡的重量，並預留鳩尾板鎖點。靠主鏡側設有四個 <strong>6 公分</strong>風扇孔，吹散鏡面上的空氣邊界層。</p>
+          </div>
+        </article>
+        <article class="scene" data-scene="rear">
+          <div class="copy">
+            <h3><span>後段：主鏡座，</span><span>最關鍵的一段</span></h3>
+            <p>主鏡底部由三組「翹翹板」構成的 <strong>18 點浮動支撐</strong>承托，每組附配重塊平衡力矩；周圍 6 組 12 點軸承做徑向支撐，讓鏡片熱脹冷縮時能自由滑動。三組彈簧螺絲調光軸、六根粗螺絲鎖定。</p>
+          </div>
+        </article>
+        <article class="scene" data-scene="light">
+          <div class="copy">
+            <h3>星光走過的路</h3>
+            <p>平行的星光落進鏡筒，由主鏡收束，再經副鏡轉 90 度，從側面送進相機。光束依主鏡 F/4.5、焦長約 <strong>2000 mm</strong> 實際計算。</p>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <!-- 規格 -->
+    <section class="specs" data-tone="light" aria-label="望遠鏡規格">
+      <dl>
+        <div><dt>本體重量</dt><dd>40–50 kg</dd><dd class="n">拆成三段，最重一段 &lt; 25 kg，兩人即可搬運</dd></div>
+        <div><dt>赤道儀</dt><dd>JTW Trident GTR</dd><dd class="n">最大載重 75 kg，保留未來加裝儀器的空間</dd></div>
+        <div><dt>主相機</dt><dd>QHY600PH 冷卻相機</dd><dd class="n">全片幅晶片，冷卻降噪，適合科學測光</dd></div>
+        <div><dt>像差修正</dt><dd>BIG Paracorr Type 2</dd><dd class="n">修正牛反的彗形像差，讓星點恢復正圓</dd></div>
+        <div><dt>濾鏡</dt><dd>BVR · L · Hα · OIII · SII</dd><dd class="n">國際標準測光濾鏡 + 窄頻，電動濾鏡盤切換</dd></div>
+        <div><dt>導星與光軸</dt><dd>離軸導星 + OCAL 3.0</dd><dd class="n">長時間精準追蹤；每次組裝後快速校正光軸</dd></div>
+      </dl>
+    </section>
+
+    <!-- 科學觀測 -->
+    <section id="science" data-tone="dark" aria-labelledby="scienceTitle">
+      <div class="transit" id="transit">
+        <div class="transit-pin">
+          <canvas id="transitCanvas" role="img" aria-label="行星從恆星前方經過，恆星亮度下降約 1.4% 的觀測資料點與光變曲線"></canvas>
+          <div class="transit-copy">
+            <h2 id="scienceTitle"><span>不只是好看，</span><span>還要能做研究</span></h2>
+            <p>行星經過恆星前方時，恆星會變暗一點點。成員張家銘用 25 公分折射鏡拍下 Qatar-7b 的凌星；換成 44.5 公分口徑，能挑戰更暗、更難的目標。</p>
+          </div>
+          <p class="flux"><span>恆星亮度</span><b id="flux">100.0%</b></p>
+          <p class="source">2021-12-02，清大天文台。資料點由 <a href="img/qatar7b-transit.jpg">ExoClock 原圖</a>數位化，恆星與行星為示意。</p>
         </div>
       </div>
 
-      <div class="spec-cards">
-        <div class="card reveal"><span class="k">本體重量</span><span class="v">40–50 kg</span><span class="n">拆成三段，最重一段 &lt; 25 kg，兩人即可搬運</span></div>
-        <div class="card reveal"><span class="k">赤道儀</span><span class="v">JTW Trident GTR</span><span class="n">最大載重 75 kg，保留未來加裝儀器的空間</span></div>
-        <div class="card reveal"><span class="k">主相機</span><span class="v">QHY600PH 冷卻相機</span><span class="n">全片幅晶片，冷卻降噪，適合科學測光</span></div>
-        <div class="card reveal"><span class="k">像差修正</span><span class="v">BIG Paracorr Type 2</span><span class="n">修正牛反的彗形像差，讓星點恢復正圓</span></div>
-        <div class="card reveal"><span class="k">濾鏡</span><span class="v">BVR · L · Hα · OIII · SII</span><span class="n">國際標準測光濾鏡 + 窄頻，電動濾鏡盤切換</span></div>
-        <div class="card reveal"><span class="k">導星與光軸</span><span class="v">離軸導星 + OCAL 3.0</span><span class="n">長時間精準追蹤；每次組裝後快速校正光軸</span></div>
-      </div>
-    </section>
-
-    <!-- SCIENCE -->
-    <section id="science" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">03 · 科學觀測</p>
-        <h2>不只是好看，還要能做研究</h2>
-        <p>校園有光害，所以我們把重點放在精確的科學測光。清大天文台自 2021 年底參與歐洲太空總署 ExoClock 公民科學計畫，已觀測超過 50 顆系外行星，數據被學術期刊引用。</p>
-      </div>
-
-      <div class="science-grid">
-        <article class="sci reveal">
-          <img src="img/qatar7b-transit.jpg" alt="Qatar-7b 凌星光變曲線，2021-12-02 清大天文台觀測" loading="lazy">
-          <h3>系外行星凌星</h3>
-          <p>行星經過恆星前方時，恆星會變暗一點點。成員張家銘用 25 公分折射鏡拍下 Qatar-7b 的凌星；換成 44.5 公分口徑，能挑戰更暗、更難的目標。</p>
-        </article>
-        <article class="sci reveal">
-          <img src="img/triton-occultation.jpg" alt="海衛一 Triton 掩星觀測的直徑估算結果" loading="lazy">
-          <h3>掩星觀測</h3>
-          <p>天體遮住背景恆星的瞬間，藏著它的大小與形狀。成員林孟辰以掩星光變曲線估算了海王星衛星 Triton 的直徑。</p>
-        </article>
-        <article class="sci reveal">
-          <img src="img/exoclock-taiwan.jpg" alt="台灣參與 ExoClock 計畫歷年累積觀測數長條圖" loading="lazy">
-          <h3>帶動全台觀測</h3>
-          <p>清大率先開展 ExoClock 觀測，並透過教師培訓營推廣到其他學校。全台已累積觀測超過 160 個目標。</p>
-        </article>
-        <article class="sci reveal">
-          <img class="dark-bg" src="img/sun-spectrum.jpg" alt="清大天文台拍攝的太陽影像" loading="lazy">
-          <h3>深空與光譜</h3>
-          <p>每學期 1–2 次移地到暗空地點，拍攝星雲、星團與河外星系；也作為物理系、天文所學生專題與論文的觀測工具。</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- OUTREACH -->
-    <section id="outreach" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">04 · 科普推廣</p>
-        <h2>讓更多人抬頭</h2>
-      </div>
-      <div class="outreach">
-        <figure class="reveal">
-          <img src="img/mid-autumn-2024.jpg" alt="2024 中秋節校園路邊天文，民眾排隊看望遠鏡" loading="lazy">
-          <figcaption><strong>中秋 · 冬至觀星</strong>2024 中秋三台望遠鏡吸引數百位民眾與師生。未來以 17.5 吋為主軸，搭配即時影像，預估每場 200–500 人。</figcaption>
-        </figure>
-        <figure class="reveal">
-          <img src="img/star-camp-2024.jpg" alt="2024 星空之子天文營，高中生在夜空下聽講" loading="lazy">
-          <figcaption><strong>星空之子天文營</strong>每年暑假為全台高中生舉辦。望遠鏡將納入營隊教學，讓學員親手體驗觀測、對焦與攝影。</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- PLAN -->
-    <section id="plan" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">05 · 計畫時程與經費</p>
-        <h2>從設計圖到第一道星光</h2>
-      </div>
-
-      <div class="phases">
-        <div class="phase reveal"><span class="pn">1</span><h3>設計與規劃</h3><p>1–2 個月</p><small>確定技術需求與合作</small></div>
-        <div class="phase reveal"><span class="pn">2</span><h3>採購與組裝</h3><p>2–3 個月</p><small>初步測試與微調</small></div>
-        <div class="phase reveal"><span class="pn">3</span><h3>校準與觀測</h3><p>6–8 個月</p><small>深空影像與系外行星數據</small></div>
-        <div class="phase reveal"><span class="pn">4</span><h3>成果與推廣</h3><p>2–3 個月</p><small>發表成果、科普活動、規劃未來</small></div>
-      </div>
-
-      <div class="budget reveal">
-        <div class="budget-total">
-          <span>總預算</span>
-          <strong>NT$<span data-count="736800">0</span></strong>
-          <small></small>
+      <div class="wrap">
+        <p class="science-lede">校園有光害，所以我們把重點放在精確的科學測光。清大天文台自 2021 年底參與歐洲太空總署 ExoClock 公民科學計畫，已觀測超過 <strong>50 顆</strong>系外行星，數據被學術期刊引用。</p>
+        <div class="sci-list">
+          <article class="sci">
+            <a href="img/triton-occultation.jpg"><img class="chart" src="img/triton-occultation.jpg" alt="海衛一 Triton 掩星觀測的直徑估算結果" loading="lazy"></a>
+            <div><h3>掩星觀測</h3>
+            <p>天體遮住背景恆星的瞬間，藏著它的大小與形狀。成員林孟辰以掩星光變曲線估算了海王星衛星 Triton 的直徑。</p></div>
+          </article>
+          <article class="sci">
+            <a href="img/exoclock-taiwan.jpg"><img class="chart" src="img/exoclock-taiwan.jpg" alt="台灣參與 ExoClock 計畫歷年累積觀測數長條圖" loading="lazy"></a>
+            <div><h3>帶動全台觀測</h3>
+            <p>清大率先開展 ExoClock 觀測，並透過教師培訓營推廣到其他學校。全台已累積觀測超過 160 個目標。</p></div>
+          </article>
+          <article class="sci">
+            <a href="img/sun-spectrum.jpg"><img class="sun" src="img/sun-spectrum.jpg" alt="清大天文台拍攝的太陽影像" loading="lazy"></a>
+            <div><h3>深空與光譜</h3>
+            <p>每學期 1–2 次移地到暗空地點，拍攝星雲、星團與河外星系；也作為物理系、天文所學生專題與論文的觀測工具。</p></div>
+          </article>
         </div>
-        <div class="bars" id="budgetBars"></div>
       </div>
     </section>
 
-      <!-- PROGRESS（內容來自 data/progress.js） -->
-    <section id="progress" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">06 · 製作進度</p>
-        <h2>我們現在做到哪裡了</h2>
-        <p>每一次設計、加工、組裝與觀測，都會記錄在製作日誌裡。</p>
-      </div>
-      <div class="progress-mini reveal" id="progressMini"></div>
-    </section>
-    
-       
-    <!-- TEAM -->
-    <section id="team" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">07 · 團隊</p>
-        <h2>做這支望遠鏡的人</h2>
-      </div>
-      <div class="team">
-        <div class="person reveal"><div class="avatar">劉</div><h3>劉宖芠</h3><p>核心成員 · 曾任星空之子天文營總召</p></div>
-        <div class="person reveal"><div class="avatar">鄭</div><h3>鄭亦家</h3><p>核心成員 · 鏡筒 3D 設計與結構分析</p></div>
-        <div class="person reveal"><div class="avatar">林</div><h3>林孟辰</h3><p>核心成員 · 掩星觀測</p></div>
-        <div class="person reveal"><div class="avatar">張</div><h3>張家銘</h3><p>核心成員 · 系外行星凌星觀測</p></div>
-      </div>
-      <div class="advisors reveal">
-        <p><span>指導老師</span>清華大學天文研究所 張祥光 教授、賴詩萍 教授</p>
-        <p><span>執行單位</span><a href="https://www.instagram.com/nthuastroclub/" target="_blank" rel="noopener">清華大學天文社</a>、<a href="https://nthuobs.phys.nthu.edu.tw/tw" target="_blank" rel="noopener">清華大學天文台</a></p>
-
-      </div>
+    <!-- 科普推廣 -->
+    <section id="outreach" data-tone="dark" aria-labelledby="outreachTitle">
+      <figure class="photo first">
+        <img src="img/mid-autumn-2024.jpg" alt="2024 中秋節校園路邊天文，民眾排隊看望遠鏡" loading="lazy">
+        <h2 id="outreachTitle">讓更多人抬頭</h2>
+        <figcaption><strong>中秋、冬至觀星</strong>2024 中秋三台望遠鏡吸引數百位民眾與師生。未來以 17.5 吋為主軸，搭配即時影像，預估每場 200–500 人。</figcaption>
+      </figure>
+      <blockquote class="pull">
+        <p><span>人們並不是</span><span>不喜歡天文，</span><span>而是缺乏</span><span>接觸的渠道。</span></p>
+        <cite>2024 中秋路邊天文之後，我們寫下的一句話</cite>
+      </blockquote>
+      <figure class="photo">
+        <img src="img/star-camp-2024.jpg" alt="2024 星空之子天文營，高中生在夜空下聽講" loading="lazy">
+        <figcaption><strong>星空之子天文營</strong>每年暑假為全台高中生舉辦。望遠鏡將納入營隊教學，讓學員親手體驗觀測、對焦與攝影。</figcaption>
+      </figure>
     </section>
 
-    <!-- JOIN -->
-    <section id="join" class="section join reveal">
-      
-      <h2>一起把這段歷史完成</h2>
-      <p>無論你是當年參與過的學長姊、對天文有興趣的同學，或是想支持學生自製科學儀器的朋友——歡迎追蹤我們，參加觀星活動，或與我們聯繫募款與合作。</p>
-      <div class="join-actions">
+    <!-- 時程與經費 -->
+    <section id="plan" data-tone="dark" aria-labelledby="planTitle">
+      <div class="wrap">
+        <h2 id="planTitle"><span>從設計圖</span><span>到第一道星光</span></h2>
+        <ol class="phases">
+          <li style="--m:1.5"><h3>設計與規劃</h3><p>1–2 個月</p><small>確定技術需求與合作</small></li>
+          <li style="--m:2.5"><h3>採購與組裝</h3><p>2–3 個月</p><small>初步測試與微調</small></li>
+          <li style="--m:7"><h3>校準與觀測</h3><p>6–8 個月</p><small>深空影像與系外行星數據</small></li>
+          <li style="--m:2.5"><h3>成果與推廣</h3><p>2–3 個月</p><small>發表成果、科普活動、規劃未來</small></li>
+        </ol>
+        <div class="budget">
+          <p class="budget-total"><span>總預算</span><strong>NT$<span data-count="736800">736,800</span></strong></p>
+          <div class="bars" id="budgetBars"></div>
+        </div>
+      </div>
+    </section>
 
-        <a class="btn" href="https://www.instagram.com/nthuastroclub/" target="_blank" rel="noopener">Instagram @nthuastro</a>
-        <a class="btn ghost" href="https://www.facebook.com/nthuobs/" target="_blank" rel="noopener">天文台 Facebook</a>
-        <a class="btn ghost" href="https://nthuobs.phys.nthu.edu.tw/tw" target="_blank" rel="noopener">清大天文台網站</a>
-        <a class="btn" href="support.html">支持我們</a>
+    <!-- 製作進度（內容來自 data/progress.js） -->
+    <section id="progress" data-tone="dark" aria-labelledby="progressTitle">
+      <div class="wrap">
+        <h2 id="progressTitle"><span>我們現在</span><span>做到哪裡了</span></h2>
+        <p class="sub">每一次設計、加工、組裝與觀測，都會記錄在製作日誌裡。</p>
+        <div class="progress-mini" id="progressMini"></div>
+      </div>
+    </section>
+
+    <!-- 團隊 -->
+    <section id="team" data-tone="dark" aria-labelledby="teamTitle">
+      <div class="wrap">
+        <h2 id="teamTitle">做這支望遠鏡的人</h2>
+        <ul class="team">
+          <li><h3>劉宖芠</h3><p>核心成員<br>曾任星空之子天文營總召</p></li>
+          <li><h3>鄭亦家</h3><p>核心成員<br>鏡筒 3D 設計與結構分析</p></li>
+          <li><h3>林孟辰</h3><p>核心成員<br>掩星觀測</p></li>
+          <li><h3>張家銘</h3><p>核心成員<br>系外行星凌星觀測</p></li>
+        </ul>
+        <div class="advisors">
+          <p><span>指導老師</span>清華大學天文研究所 張祥光 教授、賴詩萍 教授</p>
+          <p><span>執行單位</span><a href="https://www.instagram.com/nthuastroclub/" target="_blank" rel="noopener">清華大學天文社</a>、<a href="https://nthuobs.phys.nthu.edu.tw/tw" target="_blank" rel="noopener">清華大學天文台</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 加入 -->
+    <section id="join" class="join" data-tone="light" aria-labelledby="joinTitle">
+      <div class="wrap">
+        <h2 id="joinTitle"><span>一起把這段</span><span>歷史完成</span></h2>
+        <p>無論你是當年參與過的學長姊、對天文有興趣的同學，或是想支持學生自製科學儀器的朋友——歡迎追蹤我們，參加觀星活動，或與我們聯繫募款與合作。</p>
+        <div class="join-actions">
+          <a class="btn" href="support.html">支持我們</a>
+          <a class="btn ghost" href="https://www.instagram.com/nthuastroclub/" target="_blank" rel="noopener">Instagram @nthuastro</a>
+          <a class="btn ghost" href="https://www.facebook.com/nthuobs/" target="_blank" rel="noopener">天文台 Facebook</a>
+          <a class="btn ghost" href="https://nthuobs.phys.nthu.edu.tw/tw" target="_blank" rel="noopener">清大天文台網站</a>
+        </div>
       </div>
     </section>
   </main>
@@ -276,10 +273,15 @@
     <p>清華大學天文社 × 清華大學天文台 · 17.5 吋牛頓反射式望遠鏡建置計畫</p>
     <p class="small">© <span id="year"></span> NTHU Astronomy Club</p>
   </footer>
+
   <script>window.addEventListener('error',function(e){if(e.filename&&e.filename.indexOf('progress.js')!==-1)window.PROGRESS_ERROR={line:e.lineno,msg:e.message};});</script>
   <script src="data/progress.js"></script>
+  <script src="sky.js"></script>
   <script src="script.js"></script>
   <script src="log.js"></script>
-  <script src="viewer.bundle.js"></script>
+  <script src="data/qatar7b.js"></script>
+  <script src="transit.js"></script>
+  <script src="model/telescope.js"></script>
+  <script src="stage.js"></script>
 </body>
 </html>
